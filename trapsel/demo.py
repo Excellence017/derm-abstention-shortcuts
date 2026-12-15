@@ -44,14 +44,14 @@ def pick_examples(d, art, r, thr, rng):
     return out
 
 
-def figure(art, bias=0.9):
+def figure(art, bias=0.9, arms=ARMS, suffix=""):
     d = load_meta(); X = load_images(d); rng = np.random.default_rng(0)
-    rs = {arm: dict(np.load(RUNS / f"{run_name(art, bias, arm, 0)}.npz")) for arm in ARMS}
+    rs = {arm: dict(np.load(RUNS / f"{run_name(art, bias, arm, 0)}.npz")) for arm in {*arms, "erm"}}
     thr = {arm: threshold(r) for arm, r in rs.items()}
     cols = pick_examples(d, art, rs["erm"], thr["erm"], rng)
     te = rs["erm"]["test_idx"]; g = groups(d, art)[te]; y = d.y.to_numpy()[te]
-    fig, axes = plt.subplots(len(ARMS), len(cols), figsize=(2.1 * len(cols), 2.75 * len(ARMS)))
-    for i, arm in enumerate(ARMS):
+    fig, axes = plt.subplots(len(arms), len(cols), figsize=(2.1 * len(cols), 2.75 * len(arms)))
+    for i, arm in enumerate(arms):
         p = softmax(rs[arm]["test_logits"], 1)
         for j, c in enumerate(cols):
             ax = axes[i, j]; ax.imshow(X[te[c]]); ax.set_xticks([]); ax.set_yticks([])
@@ -71,7 +71,7 @@ def figure(art, bias=0.9):
                  f"the model answers only if its confidence ≥ the validation threshold for {int(COVER * 100)}% coverage",
                  fontsize=10)
     fig.tight_layout()
-    out = RUNS.parent / "figures" / f"demo_{art}.png"; out.parent.mkdir(parents=True, exist_ok=True)
+    out = RUNS.parent / "figures" / f"demo_{art}{suffix}.png"; out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=150); plt.close(fig)
     print("saved", out)
 
