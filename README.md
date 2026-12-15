@@ -19,7 +19,7 @@ when the confidence clears a threshold chosen on validation data, otherwise it a
 | … worst-group gain | +1.2 pp [−1.2, 3.6] | −2.1 pp [−7.9, 3.0] |
 | Gap (mean − worst), 95% lesion-bootstrap CI | 3.6 pp [1.2, 6.0] | 5.8 pp [1.9, 10.3] |
 | Worst-group AURC, ERM → GroupDRO (MSP) | 0.399 → 0.272 (−32%) | 0.538 → 0.185 (−66%) |
-| Worst-group AURC, ERM → artifact insertion (MSP) | 0.399 → 0.504 (+26%, worse) | 0.538 → 0.353 (−34%) |
+| Worst-group AURC, ERM → artifact insertion (MSP) | 0.399 → 0.504 (+27%, worse) | 0.538 → 0.353 (−34%) |
 
 Shortcut errors are made with high confidence, so confidence-based abstention removes few of them: the worst
 group gains little or even loses. GroupDRO lowers worst-group risk at every coverage; insertion helps for hair
