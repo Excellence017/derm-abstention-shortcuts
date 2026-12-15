@@ -32,7 +32,7 @@ ARMS = ("erm", "groupdro", "insert")
 SEEDS = (0, 1, 2)
 VAL_SEED = 1000
 RUNS = ROOT / "results/runs"
-dev = "cuda"
+dev = "cuda" if torch.cuda.is_available() and torch.cuda.device_count() > 0 else "cpu"  # the single-image demo also runs on CPU
 MEAN = torch.tensor([0.485, 0.456, 0.406], device=dev).view(1, 3, 1, 1)
 STD = torch.tensor([0.229, 0.224, 0.225], device=dev).view(1, 3, 1, 1)
 
@@ -96,8 +96,8 @@ def norm(x):
     return (x - MEAN) / STD
 
 
-def make_model():
-    return timm.create_model(CONFIG["arch"], pretrained=True, num_classes=2, drop_rate=CONFIG["drop_rate"]).to(dev)
+def make_model(pretrained=True):
+    return timm.create_model(CONFIG["arch"], pretrained=pretrained, num_classes=2, drop_rate=CONFIG["drop_rate"]).to(dev)
 
 
 @torch.no_grad()

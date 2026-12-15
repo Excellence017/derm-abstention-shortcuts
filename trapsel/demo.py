@@ -18,7 +18,7 @@ from scipy.special import softmax
 
 from .data import ARTIFACTS, GROUP_NAMES, SIZE, groups, load_images, load_meta
 from .evaluate import COVER
-from .train import ARMS, CONFIG, RUNS, make_model, norm, run_name, to_unit
+from .train import ARMS, CONFIG, RUNS, dev, make_model, norm, run_name, to_unit
 
 ARM_LABEL = {"erm": "ERM", "groupdro": "GroupDRO", "insert": "Artifact insertion"}
 
@@ -79,7 +79,7 @@ def figure(art, bias=0.9, arms=ARMS, suffix=""):
 @torch.no_grad()
 def single(path, art, arm, bias):
     name = run_name(art, bias, arm, 0)
-    model = make_model(); model.load_state_dict(torch.load(RUNS / f"{name}.pt")); model.float().eval()
+    model = make_model(pretrained=False); model.load_state_dict(torch.load(RUNS / f"{name}.pt", map_location=dev)); model.float().eval()
     thr = threshold(dict(np.load(RUNS / f"{name}.npz")))
     im = np.array(Image.open(path).convert("RGB").resize((SIZE, SIZE), Image.BICUBIC))[None]
     c = CONFIG["crop"]; o = (SIZE - c) // 2
