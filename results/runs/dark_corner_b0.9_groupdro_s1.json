@@ -1,0 +1,99 @@
+{
+ "name": "dark_corner_b0.9_groupdro_s1",
+ "artifact": "dark_corner",
+ "bias": 0.9,
+ "arm": "groupdro",
+ "seed": 1,
+ "config": {
+  "arch": "resnet50",
+  "pretrained": "ImageNet (timm)",
+  "epochs": 6,
+  "batch": 64,
+  "lr": 0.0002,
+  "weight_decay": 0.0001,
+  "drop_rate": 0.2,
+  "crop": 224,
+  "n_mel": 300,
+  "n_ben": 1200,
+  "n_mel_val": 60,
+  "n_ben_val": 240,
+  "mc_passes": 20,
+  "dro_eta": 0.1,
+  "insert_prob": 0.5
+ },
+ "train_n": 1500,
+ "train_unique": 1370,
+ "train_group_n": {
+  "0": 1140,
+  "1": 60,
+  "2": 15,
+  "3": 285
+ },
+ "train_minutes": 2.52,
+ "log": [
+  {
+   "epoch": 1,
+   "train_loss": 0.6025,
+   "q": [
+    0.259,
+    0.239,
+    0.133,
+    0.369
+   ]
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.6102,
+   "q": [
+    0.227,
+    0.223,
+    0.084,
+    0.466
+   ]
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.5625,
+   "q": [
+    0.202,
+    0.261,
+    0.041,
+    0.496
+   ]
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.4841,
+   "q": [
+    0.199,
+    0.231,
+    0.03,
+    0.539
+   ]
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.4519,
+   "q": [
+    0.211,
+    0.253,
+    0.018,
+    0.518
+   ]
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.4522,
+   "q": [
+    0.226,
+    0.291,
+    0.012,
+    0.47
+   ]
+  }
+ ],
+ "peak_gpu_gb": 3.18,
+ "gpu": "NVIDIA GeForce RTX 3070 Ti",
+ "torch": "2.6.0+cu124",
+ "timm": "1.0.30"
+}

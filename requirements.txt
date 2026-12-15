@@ -1,0 +1,8 @@
+numpy==2.5.4
+pandas==3.1.0
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pillow==13.0.0
+timm==1.0.30
+# torch==2.6.0 and torchvision==0.21.0: install from the PyTorch index for your CUDA version (see README)

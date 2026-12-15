@@ -1,0 +1,63 @@
+{
+ "name": "dark_corner_b0.0_erm_s2",
+ "artifact": "dark_corner",
+ "bias": 0.0,
+ "arm": "erm",
+ "seed": 2,
+ "config": {
+  "arch": "resnet50",
+  "pretrained": "ImageNet (timm)",
+  "epochs": 6,
+  "batch": 64,
+  "lr": 0.0002,
+  "weight_decay": 0.0001,
+  "drop_rate": 0.2,
+  "crop": 224,
+  "n_mel": 300,
+  "n_ben": 1200,
+  "n_mel_val": 60,
+  "n_ben_val": 240,
+  "mc_passes": 20,
+  "dro_eta": 0.1,
+  "insert_prob": 0.5
+ },
+ "train_n": 1500,
+ "train_unique": 1500,
+ "train_group_n": {
+  "0": 600,
+  "1": 600,
+  "2": 150,
+  "3": 150
+ },
+ "train_minutes": 2.55,
+ "log": [
+  {
+   "epoch": 1,
+   "train_loss": 0.6838
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.6347
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.5527
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.4893
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.4539
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.4496
+  }
+ ],
+ "peak_gpu_gb": 3.18,
+ "gpu": "NVIDIA GeForce RTX 3070 Ti",
+ "torch": "2.6.0+cu124",
+ "timm": "1.0.30"
+}

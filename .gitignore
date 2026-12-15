@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+venv/
+data
+data/
+cache/
+inputs/
+results/runs/*.pt
+results/train.log
